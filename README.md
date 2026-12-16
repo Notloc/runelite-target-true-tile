@@ -9,3 +9,4 @@
 * Option to show on mouseover
 * Option to ignore friendly NPCs
 * Option to use NPC Indicator's tags
+* Option to show Slayer task NPCs
