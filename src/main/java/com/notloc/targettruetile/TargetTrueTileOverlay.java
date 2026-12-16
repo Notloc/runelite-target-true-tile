@@ -66,6 +66,16 @@ class TargetTrueTileOverlay extends Overlay {
             }
         }
 
+        for (NPC npc : plugin.getSlayerTargets()) {
+            if (!renderList.contains(npc)) {
+                Polygon p = renderTrueTile(graphics, npc);
+                if (p != null) {
+                    renderList.add(npc);
+                    renderPolyList.add(p);
+                }
+            }
+        }
+
         if (client.isGpu() && config.improvedTileRendering()) {
             for (NPC npc : renderList) {
                 ImprovedTileIndicatorsUtil.removeNpcFast(client, graphics, npc, renderPolyList);
