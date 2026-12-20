@@ -12,8 +12,11 @@ import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
 import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.plugins.Plugin;
+import net.runelite.client.plugins.PluginDependency;
 import net.runelite.client.plugins.PluginDescriptor;
 import net.runelite.client.plugins.npchighlight.NpcIndicatorsConfig;
+import net.runelite.client.plugins.slayer.SlayerPlugin;
+import net.runelite.client.plugins.slayer.SlayerPluginService;
 import net.runelite.client.ui.overlay.OverlayManager;
 import net.runelite.client.util.Text;
 import net.runelite.client.util.WildcardMatcher;
@@ -25,6 +28,7 @@ import java.util.*;
 	name = "Target True Tile",
 	description = "Dynamically highlights the true tile of enemies during combat. Compatible with NPC Indicator's tags."
 )
+@PluginDependency(SlayerPlugin.class)
 public class TargetTrueTilePlugin extends Plugin
 {
 	@Provides
@@ -37,6 +41,7 @@ public class TargetTrueTilePlugin extends Plugin
 	@Inject private OverlayManager overlayManager;
 	@Inject private ConfigManager configManager;
 	@Inject private ClientThread clientThread;
+	@Inject private SlayerPluginService slayerPluginService;
 
 	@Getter
 	private NPC target;
@@ -138,6 +143,13 @@ public class TargetTrueTilePlugin extends Plugin
 				}
 			});
 		}
+	}
+
+	public Collection<NPC> getSlayerTargets() {
+		if (!config.showSlayerTargets()) {
+			return Collections.emptyList();
+		}
+		return slayerPluginService.getTargets();
 	}
 
 	private void toggleIndexTag(NPC npc, boolean state) {

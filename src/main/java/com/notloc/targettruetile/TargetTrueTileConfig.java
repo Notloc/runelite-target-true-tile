@@ -77,10 +77,19 @@ public interface TargetTrueTileConfig extends Config
 	default boolean inheritTaggedNpcs() { return true; }
 
 	@ConfigItem(
+			keyName = "slayertargets",
+			name = "Show for Slayer Task NPCs",
+			description = "Show the true tile for NPCs on your current Slayer task. Requires the Slayer plugin.",
+			position = 5,
+			section = options
+	)
+	default boolean showSlayerTargets() { return false; }
+
+	@ConfigItem(
 			keyName = "improvedtiles",
 			name = "Use Improved Tile Rendering",
 			description = "Tiles will draw beneath the NPCs and player. Requires GPU.",
-			position = 5,
+			position = 6,
 			section = options
 	)
 	default boolean improvedTileRendering() { return true; }
